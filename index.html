@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>我的雲端資料夾</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.1);
+}
+h1 {
+  margin-bottom: 10px;
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0 20px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.file {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+.file:hover {
+  background: #f0f4ff;
+}
+.icon {
+  font-size: 24px;
+  margin-right: 10px;
+}
+a {
+  text-decoration: none;
+  color: #333;
+  flex: 1;
+}
+.type {
+  color: #888;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>📁 我的雲端資料夾</h1>
+  <p>有連結就能看</p>
+
+  <input type="text" id="search" placeholder="🔍 搜尋檔案…" onkeyup="filterFiles()">
+
+  <div id="fileList">
+    <div class="file">
+      <div class="icon">📄</div>
+      <a href="files/說明.pdf" target="_blank">說明.pdf</a>
+      <div class="type">PDF</div>
+    </div>
+
+    <div class="file">
+      <div class="icon">🖼</div>
+      <a href="files/圖片.jpg" target="_blank">圖片.jpg</a>
+      <div class="type">Image</div>
+    </div>
+
+    <div class="file">
+      <div class="icon">📦</div>
+      <a href="files/資料.zip" target="_blank">資料.zip</a>
+      <div class="type">ZIP</div>
+    </div>
+
+    <div class="file">
+      <div class="icon">📝</div>
+      <a href="files/報告.docx" target="_blank">報告.docx</a>
+      <div class="type">DOC</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function filterFiles() {
+  const keyword = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".file").forEach(file => {
+    file.style.display = file.innerText.toLowerCase().includes(keyword)
+      ? "flex" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
